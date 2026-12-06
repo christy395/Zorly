@@ -121,3 +121,14 @@ Zorly is growing one step at a time. This README will be updated whenever meanin
 ## License
 
 This project is licensed under the MIT License.
+
+
+## Free profile customisation
+
+Zorly includes free profile options for every account:
+- Avatar decoration styles (glow, orbit, crown ring, comet, pixel outline, and sparkle)
+- Profile accent colours
+- Banner colour themes
+- A short About Me bio
+
+Profile preferences are stored on the user's account in D1. The Worker also applies the profile-field schema updates automatically for existing databases; `migrations/0003_profile_customization.sql` is provided for explicit migration workflows.
