@@ -3,447 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0b16">
-<meta name="description" content="Voxora — a welcoming space for your communities. Connect. Chat. Play.">
-<title>Voxora — Connect. Chat. Play.</title>
+<meta name="theme-color" content="#101014">
+<meta name="description" content="Voxora — drop in, say something, and hang out.">
+<title>Voxora — your corner of the internet</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b16;--surface:#141220;--surface2:#1b182a;--surface3:#242037;--line:#302b43;--text:#f5f2ff;--muted:#9892ad;--purple:#9472ff;--purple2:#704ce4;--cyan:#62dce8;--green:#58d7a0;--danger:#ff718b;--shadow:0 24px 80px #0008}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.hidden{display:none!important}
-.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a48aff,#6542d7);display:grid;place-items:center;color:white;font-size:23px;font-weight:900;box-shadow:0 8px 24px #805cff44;flex:none}.brand-word{font-size:19px;font-weight:800;letter-spacing:-.7px}.brand-word span{color:#a993ff}
-.auth-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,520px);background:radial-gradient(ellipse at 17% 12%,#47327966,transparent 43%),radial-gradient(ellipse at 70% 90%,#1c627155,transparent 34%),var(--bg)}
-.auth-art{padding:58px clamp(30px,7vw,110px);display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;position:relative;overflow:hidden}.auth-art:after{content:"";position:absolute;width:500px;height:500px;border:1px solid #a58aff22;border-radius:50%;left:20%;top:24%;box-shadow:0 0 0 55px #a58aff08,0 0 0 110px #a58aff06;pointer-events:none}.brand-lockup{display:flex;align-items:center;gap:13px;z-index:1}.auth-hero{max-width:650px;position:relative;z-index:1}.eyebrow{color:#b9a8ff;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;font-weight:800}.auth-hero h1{font-size:clamp(42px,6vw,78px);line-height:1.02;letter-spacing:-4px;margin:18px 0 20px}.auth-hero h1 span{background:linear-gradient(110deg,#b9a4ff,#77e5ec);-webkit-background-clip:text;background-clip:text;color:transparent}.auth-hero p{font-size:16px;line-height:1.8;color:#b9b3cb;max-width:510px}.feature-points{display:flex;gap:20px;flex-wrap:wrap;margin-top:32px;color:#d5d0e4;font-size:12px}.feature-points span:before{content:"✦";color:var(--cyan);margin-right:8px}.auth-footer{color:#746f86;font-size:11px;z-index:1}
-.auth-panel{display:grid;place-items:center;padding:34px;background:#100e19dd;border-left:1px solid #ffffff0a;backdrop-filter:blur(20px)}.auth-card{width:min(100%,390px)}.auth-card .brand-lockup{display:none}.auth-card h2{font-size:28px;letter-spacing:-1px;margin:0 0 8px}.auth-card .sub{color:var(--muted);line-height:1.6;margin:0 0 28px;font-size:13px}.field{display:grid;gap:8px;margin-bottom:17px}.field label{font-size:12px;color:#d5d0e1;font-weight:700}.field input{width:100%;background:#171422;border:1px solid #353047;color:white;padding:13px 14px;border-radius:10px;min-height:46px}.field input::placeholder{color:#6f6a80}.auth-submit,.primary-btn{border:0;background:linear-gradient(110deg,var(--purple),var(--purple2));border-radius:10px;padding:13px 18px;font-weight:800;color:white;box-shadow:0 8px 24px #704ce433}.auth-submit{width:100%;margin-top:7px}.auth-submit:disabled,.primary-btn:disabled{opacity:.6;cursor:wait}.auth-switch{text-align:center;color:var(--muted);font-size:12px;margin-top:21px}.text-button{background:none;border:0;color:#b9a6ff;font-weight:800;padding:4px}.auth-error{min-height:18px;color:#ff8ca0;font-size:12px;margin:12px 0 0;line-height:1.45}
-.app-shell{height:100dvh;min-height:560px;display:grid;grid-template-columns:76px 258px minmax(300px,1fr) 240px;overflow:hidden;background:radial-gradient(ellipse at 50% -30%,#33254d55,transparent 50%),var(--bg)}
-.rail{background:#100e18;border-right:1px solid var(--line);padding:14px 11px;display:flex;align-items:center;gap:11px;flex-direction:column;z-index:4}.rail .brand-mark{margin-bottom:7px}.rail-divider{width:30px;height:1px;background:var(--line)}.community-icon{width:48px;height:48px;border-radius:16px;border:1px solid transparent;background:#242037;color:#c9c2dd;font-weight:850;font-size:13px;transition:.18s;position:relative;overflow:hidden}.community-icon:hover,.community-icon.active{border-radius:13px;background:linear-gradient(145deg,#9b7cff,#6244d3);color:white}.community-icon.active:before{content:"";position:absolute;left:-12px;top:9px;width:4px;height:28px;background:var(--cyan);border-radius:0 4px 4px 0}.community-icon.add{font-size:25px;background:#1c302d;color:var(--green)}.rail-spacer{flex:1}.rail-label{font-size:9px;color:#686279;letter-spacing:1px;text-transform:uppercase}
-.sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;z-index:3}.side-head{height:70px;padding:0 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.side-head strong{font-size:15px;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plain-icon{border:0;background:transparent;color:#a49db8;border-radius:8px;width:34px;height:34px;font-size:18px}.plain-icon:hover{background:var(--surface3);color:white}.side-actions{display:flex;gap:7px;padding:14px 13px 8px}.side-action{flex:1;border:1px solid var(--line);border-radius:9px;background:#191625;color:#bcb5d0;font-size:11px;padding:9px 8px;font-weight:700}.side-action:hover{border-color:#65518f;color:white}.channel-search{margin:8px 13px 12px;position:relative}.channel-search input{width:100%;background:#100e18;border:1px solid var(--line);border-radius:9px;padding:10px 12px 10px 33px;color:white;font-size:12px}.channel-search span{position:absolute;left:11px;top:9px;color:#827b94}.section-label{padding:12px 16px 7px;color:#79728e;text-transform:uppercase;letter-spacing:1.2px;font-size:9px;font-weight:850;display:flex;justify-content:space-between;align-items:center}.section-label button{border:0;background:transparent;color:#8f88a3;font-size:17px;border-radius:5px;width:24px;height:22px}.section-label button:hover{background:var(--surface3);color:white}.channel-list{overflow-y:auto;padding-bottom:12px}.channel-button{width:calc(100% - 18px);margin:2px 9px;border:0;background:transparent;color:#aaa4bc;border-radius:8px;padding:10px 11px;display:flex;align-items:center;gap:10px;text-align:left;font-size:12px}.channel-button .hash{font-size:17px;color:#77718a}.channel-button:hover{background:#211d30;color:white}.channel-button.active{background:#30264a;color:#e3d9ff}.channel-button.active .hash{color:#b49fff}.side-bottom{border-top:1px solid var(--line);padding:12px;background:#11101a;display:flex;align-items:center;gap:9px;margin-top:auto}.avatar{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#76dce0,#9878ff);display:grid;place-items:center;color:#151222;font-weight:900;flex:none;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.user-copy{min-width:0;flex:1}.user-copy b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-copy small{display:block;color:var(--green);font-size:9px;margin-top:3px}.logout-button{border:0;background:transparent;color:#8b849b;border-radius:8px;padding:8px}.logout-button:hover{background:#302033;color:#ff9bad}
-.chat-area{display:flex;flex-direction:column;min-width:0;min-height:0}.topbar{height:70px;min-height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:12px;background:#100e18a8}.mobile-menu{display:none}.crumb{display:flex;align-items:center;gap:9px;min-width:0}.crumb .hash{font-size:20px;color:#817a95}.crumb h1{font-size:15px;letter-spacing:-.3px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb p{margin:3px 0 0;color:#8f89a1;font-size:10px}.topbar-actions{margin-left:auto;display:flex;gap:7px}.topbar-actions button{border:1px solid transparent;background:transparent;color:#a29bb2;padding:9px 11px;border-radius:9px;font-size:11px;font-weight:700}.topbar-actions button:hover{border-color:var(--line);background:var(--surface2);color:white}.topbar-actions .invite-btn{background:#2d2445;color:#d9ceff;border-color:#3b3157}
-.message-scroll{flex:1;min-height:0;overflow:auto;padding:26px clamp(18px,4vw,64px) 20px}.channel-welcome{max-width:900px;margin:0 auto 26px;padding:24px;border:1px solid #3a3153;border-radius:16px;background:linear-gradient(120deg,#211b35,#181626);position:relative;overflow:hidden}.channel-welcome:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #a68dff24;border-radius:50%;right:-40px;top:-75px;box-shadow:0 0 0 25px #a68dff08,0 0 0 50px #a68dff06}.welcome-kicker{font-size:9px;color:#b8a4ff;text-transform:uppercase;letter-spacing:1.8px;font-weight:850}.channel-welcome h2{font-size:23px;letter-spacing:-.8px;margin:9px 0 7px}.channel-welcome p{color:#aaa3bb;font-size:12px;line-height:1.7;margin:0;max-width:590px}.message-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:19px}.empty-messages{padding:24px 4px;color:#89839a;font-size:12px}.message{display:flex;align-items:flex-start;gap:12px}.message .avatar{width:37px;height:37px;border-radius:13px}.message-main{min-width:0;flex:1}.message-meta{display:flex;align-items:center;gap:9px;margin:1px 0 5px}.message-meta b{font-size:12px}.message-meta time{color:#756e84;font-size:9px}.message-body{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7d2e1;font-size:12px;line-height:1.7;margin:0}
-.composer-wrap{padding:0 clamp(18px,4vw,64px) 21px}.composer-box{max-width:900px;margin:0 auto;border:1px solid #39334c;background:#191625;border-radius:13px;padding:8px 9px 8px 14px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 8px 24px #0002}.composer-box textarea{resize:none;min-height:40px;max-height:120px;flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 0;font-size:12px;line-height:1.5}.composer-box textarea::placeholder{color:#777087}.send-btn{width:38px;height:38px;border:0;border-radius:10px;background:linear-gradient(145deg,#9b7bff,#6744d2);font-size:16px;font-weight:900;flex:none}.send-btn:disabled{opacity:.5;cursor:wait}.composer-note{max-width:900px;margin:8px auto 0;color:#6f697f;font-size:9px}
-.members{background:#12101b;border-left:1px solid var(--line);padding:18px 13px;overflow:auto}.members-head{padding:5px 7px 15px;display:flex;justify-content:space-between;align-items:center}.members-head b{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:#89829b}.member-count{font-size:9px;color:#736d82}.member-row{display:flex;align-items:center;gap:9px;padding:8px 7px;border-radius:9px}.member-row:hover{background:#201d2e}.member-row .avatar{width:30px;height:30px;border-radius:10px;font-size:10px}.member-info{min-width:0}.member-info b{font-size:10px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.member-info small{font-size:9px;color:#8d879d;display:block;margin-top:3px}.role-pill{margin-left:auto;color:#a99aef;background:#2b2440;border-radius:5px;padding:3px 5px;font-size:8px;text-transform:uppercase}
-.empty-workspace{flex:1;display:grid;place-items:center;padding:30px;text-align:center}.empty-card{max-width:450px}.empty-icon{width:74px;height:74px;border-radius:24px;background:linear-gradient(145deg,#33264f,#1b2638);display:grid;place-items:center;font-size:30px;margin:0 auto 22px;border:1px solid #51436e}.empty-card h2{font-size:24px;letter-spacing:-.8px;margin:0 0 10px}.empty-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 auto 22px}.empty-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.primary-btn{padding:12px 17px;font-size:11px}.secondary-btn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:11px 16px;color:#c3bdd2;font-size:11px;font-weight:750}
-.modal-backdrop{position:fixed;inset:0;background:#07060dcc;backdrop-filter:blur(9px);display:none;place-items:center;padding:20px;z-index:20}.modal-backdrop.show{display:grid}.modal-card{width:min(430px,100%);border:1px solid #403955;border-radius:18px;background:#191625;box-shadow:var(--shadow);padding:24px}.modal-card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.5px}.modal-card p{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.65}.modal-card input{width:100%;border:1px solid var(--line);border-radius:9px;background:#100e18;color:white;padding:13px;margin-bottom:18px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.modal-actions button{font-size:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 30px);background:#272238;border:1px solid #51466b;border-radius:10px;padding:11px 16px;color:#eee9ff;font-size:11px;box-shadow:var(--shadow);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
-.mobile-backdrop{display:none}
-@media(max-width:1180px){.app-shell{grid-template-columns:70px 235px minmax(300px,1fr)}.members{display:none}.topbar-actions .members-toggle{display:inline-flex}}
-@media(max-width:760px){.auth-screen{grid-template-columns:1fr}.auth-art{display:none}.auth-panel{min-height:100vh;padding:28px}.auth-card .brand-lockup{display:flex;margin-bottom:42px}.app-shell{grid-template-columns:62px minmax(0,1fr)}.rail{padding:12px 7px}.community-icon{width:43px;height:43px}.sidebar{position:fixed;top:0;bottom:0;left:62px;width:min(290px,calc(100vw - 62px));transform:translateX(-110%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.mobile-open{transform:translateX(0)}.mobile-backdrop.show{display:block;position:fixed;inset:0;background:#0009;z-index:2}.mobile-menu{display:inline-flex}.topbar{height:62px;min-height:62px;padding:0 12px;gap:8px}.topbar-actions button{padding:8px}.message-scroll{padding:18px 14px}.channel-welcome{padding:19px;margin-bottom:20px}.channel-welcome h2{font-size:19px}.composer-wrap{padding:0 12px 13px}.composer-note{padding:0 3px}.chat-area{grid-column:2}.empty-workspace{min-height:0}.empty-card h2{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#101014;--panel:#17171d;--panel2:#1e1e26;--panel3:#282832;--line:#30303b;--text:#f4f3f7;--muted:#92919e;--purple:#a78bfa;--pink:#f0a6d5;--green:#82d9ad;--shadow:0 22px 70px #0008}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.app{height:100dvh;min-height:520px;display:grid;grid-template-columns:250px minmax(0,1fr);background:radial-gradient(ellipse at 70% -35%,#5d3c8240,transparent 45%),var(--bg)}
+.sidebar{background:#141419;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px}.logo{width:38px;height:38px;border-radius:14px;background:linear-gradient(140deg,#f0a6d5,#9b82fa);display:grid;place-items:center;color:#211729;font-weight:950;font-size:21px;box-shadow:0 8px 25px #a78bfa30}.brand-name{font-size:20px;font-weight:850;letter-spacing:-.8px}.brand-name span{color:var(--pink)}
+.sidebar-note{font-size:10px;color:var(--muted);line-height:1.6;padding:0 9px 22px}.section-label{font-size:10px;color:#858391;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;padding:0 9px 10px;display:flex;justify-content:space-between;align-items:center}.room-list{display:grid;gap:5px}.room{border:0;background:transparent;color:#aaa9b4;border-radius:11px;padding:11px 10px;display:flex;align-items:center;gap:11px;text-align:left;transition:.15s}.room:hover{background:#22222b;color:white}.room.active{background:#30273d;color:#fff}.room-icon{width:31px;height:31px;border-radius:10px;background:#262630;display:grid;place-items:center;font-size:15px}.room.active .room-icon{background:#514064}.room-copy{min-width:0}.room-copy b{font-size:12px;display:block}.room-copy small{font-size:10px;color:#858391;display:block;margin-top:3px}.side-spacer{flex:1}.profile{border-top:1px solid var(--line);padding:16px 5px 0;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#f0a6d5,#9b82fa);display:grid;place-items:center;color:#24182e;font-size:12px;font-weight:900;flex:none}.profile-copy{min-width:0;flex:1}.profile-copy b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profile-copy small{font-size:9px;color:var(--green);display:block;margin-top:3px}.edit-name{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 9px;color:#c9c6d2;font-size:10px}
+.main{min-width:0;display:flex;flex-direction:column}.topbar{height:76px;min-height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 clamp(18px,4vw,55px);gap:14px;background:#121217b8}.mobile-toggle{display:none;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 10px}.room-heading{min-width:0}.room-heading h1{font-size:17px;letter-spacing:-.5px;margin:0}.room-heading p{font-size:10px;color:var(--muted);margin:4px 0 0}.top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}.online-chip{font-size:10px;color:var(--green);background:#1d3027;border:1px solid #294838;border-radius:99px;padding:7px 10px}.online-dot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:6px;vertical-align:1px}
+.feed{flex:1;min-height:0;overflow:auto;padding:28px clamp(18px,5vw,70px) 20px}.intro{max-width:850px;margin:0 auto 28px;border:1px solid #43364e;border-radius:18px;padding:24px 25px;background:linear-gradient(115deg,#292033,#1c1c26 75%);position:relative;overflow:hidden}.intro:after{content:"✳";position:absolute;right:25px;top:5px;font-size:100px;color:#f0a6d51a;transform:rotate(15deg)}.eyebrow{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--pink);font-weight:850}.intro h2{font-size:25px;letter-spacing:-1px;margin:9px 0 7px}.intro p{font-size:12px;color:#b6b3c0;line-height:1.7;margin:0;max-width:570px}.message-list{max-width:850px;margin:0 auto;display:flex;flex-direction:column;gap:20px}.empty{color:var(--muted);font-size:12px;padding:15px 2px}.message{display:flex;gap:12px;align-items:flex-start}.message .avatar{width:37px;height:37px;border-radius:13px}.message-content{min-width:0;flex:1}.meta{display:flex;align-items:center;gap:9px;margin:1px 0 5px}.meta b{font-size:12px}.meta time{font-size:9px;color:#777582}.message-text{font-size:12px;line-height:1.75;color:#d7d5dd;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.composer-area{padding:0 clamp(18px,5vw,70px) 22px}.composer{max-width:850px;margin:0 auto;border:1px solid #3b3945;background:#1b1b23;border-radius:15px;padding:8px 9px 8px 15px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 10px 30px #0002}.composer textarea{flex:1;min-width:0;min-height:42px;max-height:130px;resize:none;background:transparent;border:0;outline:0;color:white;padding:12px 0;font-size:12px;line-height:1.5}.composer textarea::placeholder{color:#777582}.send{width:40px;height:40px;border:0;border-radius:12px;background:linear-gradient(140deg,#f0a6d5,#a78bfa);color:#26182e;font-size:17px;font-weight:950;flex:none}.send:disabled{opacity:.5;cursor:wait}.composer-foot{max-width:850px;margin:8px auto 0;color:#6f6e7b;font-size:9px;display:flex;justify-content:space-between;gap:12px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 15px;border:1px solid #51435e;background:#282331;border-radius:11px;color:#f2eefa;font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.toast.show{opacity:1}
+.modal-backdrop{position:fixed;inset:0;background:#08080ccc;backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;z-index:30}.modal-backdrop.show{display:grid}.modal{width:min(380px,100%);background:#1c1b24;border:1px solid #403b49;border-radius:18px;padding:23px;box-shadow:var(--shadow)}.modal h2{font-size:19px;margin:0 0 8px}.modal p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 18px}.modal label{font-size:11px;font-weight:700;display:block;margin-bottom:7px}.modal input{width:100%;background:#111117;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin-bottom:17px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.modal-actions button{border-radius:9px;padding:10px 13px;font-size:11px;font-weight:750}.cancel{border:1px solid var(--line);background:var(--panel2)}.save{border:0;background:linear-gradient(140deg,#f0a6d5,#a78bfa);color:#26182e}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.sidebar{position:fixed;z-index:10;inset:0 auto 0 0;width:min(280px,85vw);transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-toggle{display:block}.topbar{height:66px;min-height:66px;padding:0 14px}.feed{padding:18px 13px}.intro{padding:19px}.intro h2{font-size:21px}.composer-area{padding:0 12px 13px}.composer-foot{padding:0 3px}.online-chip{font-size:9px}.message{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<section class="auth-screen" id="authScreen">
-  <div class="auth-art">
-    <div class="brand-lockup"><div class="brand-mark">V</div><div class="brand-word">voxora<span>.</span></div></div>
-    <div class="auth-hero">
-      <div class="eyebrow">YOUR PEOPLE. YOUR SPACE.</div>
-      <h1>Bring your<br><span>community</span><br>together.</h1>
-      <p>A place for your friends, your games, your ideas, and all the conversations in between. Create a space that feels like yours.</p>
-      <div class="feature-points"><span>Spaces for every interest</span><span>Conversations that stay organised</span><span>Made for communities</span></div>
-    </div>
-    <div class="auth-footer">VOXORA · CONNECT. CHAT. PLAY.</div>
-  </div>
-  <div class="auth-panel">
-    <div class="auth-card">
-      <div class="brand-lockup"><div class="brand-mark">V</div><div class="brand-word">voxora<span>.</span></div></div>
-      <h2 id="authTitle">Welcome back</h2>
-      <p class="sub" id="authSubtitle">Sign in to continue to your communities.</p>
-      <form id="authForm">
-        <div id="registerFields" class="hidden">
-          <div class="field"><label for="displayName">Display name</label><input id="displayName" name="displayName" maxlength="32" minlength="2" placeholder="How people see you" autocomplete="name" disabled></div>
-          <div class="field"><label for="username">Username</label><input id="username" name="username" maxlength="24" minlength="3" pattern="[A-Za-z0-9_]{3,24}" placeholder="your_username" autocomplete="username" disabled></div>
-        </div>
-        <div class="field"><label id="emailLabel" for="email">Email or username</label><input id="email" name="identifier" type="text" maxlength="254" placeholder="you@example.com or username" autocomplete="username" required></div>
-        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" minlength="1" maxlength="128" placeholder="Enter your password" autocomplete="current-password" required></div>
-        <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
-      </form>
-      <div class="auth-error" id="authError" role="alert"></div>
-      <div class="auth-switch"><span id="authSwitchText">New to Voxora?</span> <button class="text-button" type="button" id="authSwitch">Create an account</button></div>
-    </div>
-  </div>
-</section>
-
-<div class="app-shell hidden" id="appShell">
-  <aside class="rail">
-    <div class="brand-mark" aria-label="Voxora">V</div>
-    <div class="rail-divider"></div>
-    <div id="communityRail" style="display:contents"></div>
-    <button class="community-icon add" id="createCommunityRail" title="Create a community" aria-label="Create a community">+</button>
-    <div class="rail-spacer"></div>
-    <div class="rail-label">VOX</div>
-  </aside>
-
+<div class="app">
   <aside class="sidebar" id="sidebar">
-    <div class="side-head"><strong id="communityTitle">Your communities</strong><button class="plain-icon" id="communityMenu" title="Community options" aria-label="Community options">⌄</button></div>
-    <div class="side-actions"><button class="side-action" id="joinCommunityBtn">＋ Join</button><button class="side-action" id="createCommunityBtn">＋ Create</button></div>
-    <div class="channel-search"><span>⌕</span><input id="channelSearch" type="search" placeholder="Find a channel" aria-label="Find a channel"></div>
-    <div class="section-label">Text channels <button id="createChannelBtn" title="Create channel" aria-label="Create channel">＋</button></div>
-    <div class="channel-list" id="channelList"></div>
-    <div class="side-bottom">
+    <div class="brand"><div class="logo">v</div><div class="brand-name">voxora<span>.</span></div></div>
+    <div class="sidebar-note">A little corner of the internet to talk, share, and hang out. No account needed.</div>
+    <div class="section-label">Your hangouts <span>✳</span></div>
+    <nav class="room-list" id="roomList" aria-label="Chat rooms"></nav>
+    <div class="side-spacer"></div>
+    <div class="profile">
       <div class="avatar" id="profileAvatar">Y</div>
-      <div class="user-copy"><b id="profileName">Your profile</b><small>● Signed in</small></div>
-      <button class="logout-button" id="logoutBtn" title="Sign out" aria-label="Sign out">⇥</button>
+      <div class="profile-copy"><b id="profileName">Guest</b><small>● Here to hang out</small></div>
+      <button class="edit-name" id="editName">Edit</button>
     </div>
   </aside>
-  <div class="mobile-backdrop" id="mobileBackdrop"></div>
-
-  <main class="chat-area">
+  <main class="main">
     <header class="topbar">
-      <button class="plain-icon mobile-menu" id="mobileMenuBtn" aria-label="Open channels">☰</button>
-      <div class="crumb"><span class="hash" id="channelHash">#</span><div style="min-width:0"><h1 id="channelTitle">Choose a community</h1><p id="channelSubtitle">Your conversations start here</p></div></div>
-      <div class="topbar-actions"><button class="invite-btn" id="inviteBtn">Invite people</button></div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open rooms">☰</button>
+      <div class="room-heading"><h1 id="roomTitle">general</h1><p id="roomDescription">The main hangout</p></div>
+      <div class="top-actions"><span class="online-chip"><i class="online-dot"></i>Open chat</span></div>
     </header>
-    <section class="empty-workspace" id="emptyWorkspace">
-      <div class="empty-card"><div class="empty-icon">✦</div><h2>Your space starts here.</h2><p>Create a community for your people or join one with an invite code. Your channels and conversations will appear here.</p><div class="empty-actions"><button class="primary-btn" id="emptyCreateBtn">Create a community</button><button class="secondary-btn" id="emptyJoinBtn">Join with invite</button></div></div>
+    <section class="feed" id="feed">
+      <div class="intro">
+        <div class="eyebrow">WELCOME TO VOXORA</div>
+        <h2>Good conversations start here.</h2>
+        <p>Drop a message, meet the room, and make yourself at home. Pick a nickname and jump in — no sign-up, no password, no fuss.</p>
+      </div>
+      <div class="message-list" id="messageList" aria-live="polite"><div class="empty">Loading the conversation…</div></div>
     </section>
-    <section class="message-scroll hidden" id="messageScroll">
-      <div class="channel-welcome"><div class="welcome-kicker">A NEW CONVERSATION BEGINS</div><h2 id="welcomeTitle">Welcome to #general</h2><p id="welcomeDescription">This is the start of this channel. Say hello, share an idea, or start a conversation with your community.</p></div>
-      <div class="message-list" id="messageList"></div>
-    </section>
-    <div class="composer-wrap hidden" id="composerWrap">
-      <form class="composer-box" id="messageForm"><textarea id="messageInput" maxlength="2000" rows="1" placeholder="Message #general" aria-label="Write a message"></textarea><button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">➤</button></form>
-      <div class="composer-note">Messages are saved to this channel and refresh automatically while you are here.</div>
+    <div class="composer-area">
+      <form class="composer" id="messageForm">
+        <textarea id="messageInput" maxlength="1000" rows="1" placeholder="Say something nice…" aria-label="Write a message"></textarea>
+        <button class="send" id="sendButton" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <div class="composer-foot"><span>Enter to send · Shift + Enter for a new line</span><span id="charCount">0 / 1000</span></div>
     </div>
   </main>
-
-  <aside class="members" id="membersPanel">
-    <div class="members-head"><b>Community members</b><span class="member-count" id="memberCount">0</span></div>
-    <div id="memberList"></div>
-  </aside>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">Create a community</h2>
-    <p id="modalDescription">Give your community a name.</p>
-    <form id="modalForm"><label class="field"><span id="modalLabel">Community name</span><input id="modalInput" maxlength="32" autocomplete="off" placeholder="Enter a name" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="modalCancel">Cancel</button><button type="submit" class="primary-btn" id="modalSubmit">Continue</button></div></form>
-  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div class="modal-backdrop" id="nameModal">
+  <form class="modal" id="nameForm">
+    <h2>What should we call you?</h2>
+    <p>Your nickname is saved on this device. It is not a verified account name, so don't share private information.</p>
+    <label for="nameInput">Display name</label>
+    <input id="nameInput" maxlength="24" minlength="2" placeholder="e.g. Sky" required autocomplete="nickname">
+    <div class="modal-actions"><button class="cancel" type="button" id="cancelName">Cancel</button><button class="save" type="submit">Save name</button></div>
+  </form>
+</div>
 <script>
 (function(){
 "use strict";
-const $ = id => document.getElementById(id);
-const state = { user:null, communities:[], community:null, channels:[], channel:null, members:[], messages:[], authMode:"login", modalAction:null, poll:null, loading:false };
-let toastTimer = null;
-
-function toast(message){
-  const el=$("toast"); el.textContent=message; el.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),3000);
-}
-async function api(path, options){
+const $=id=>document.getElementById(id);
+const state={rooms:[],room:null,messages:[],nickname:"Guest",poll:null,loading:false};
+let toastTimer=0;
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
+async function api(path,options){
   options=options||{};
-  const headers={Accept:"application/json"};
-  const config={method:options.method||"GET",credentials:"same-origin",cache:"no-store",headers};
-  if(options.body!==undefined){
-    headers["Content-Type"]="application/json";
-    config.body=JSON.stringify(options.body);
-  }
+  const config={method:options.method||"GET",headers:{Accept:"application/json"},cache:"no-store"};
+  if(options.body!==undefined){config.headers["Content-Type"]="application/json";config.body=JSON.stringify(options.body);}
   let response;
-  try{
-    response=await fetch(path,config);
-  }catch(error){
-    const networkError=new Error("Couldn't reach Voxora. Check your connection and try again.");
-    networkError.cause=error;
-    throw networkError;
-  }
-  const data=await response.json().catch(()=>({error:"Voxora returned an unreadable response."}));
-  if(!response.ok){
-    if(response.status===401 && state.user && path!=="/api/auth/logout"){
-      state.user=null;
-      stopPolling();
-      renderAuth("login");
-      $("authError").textContent="Your session ended. Please sign in again.";
-    }
-    const error=new Error(typeof data.error==="string"?data.error:"Voxora couldn't complete that request.");
-    error.status=response.status;
-    throw error;
-  }
+  try{response=await fetch(path,config);}catch{throw new Error("Couldn't connect. Check your internet and try again.");}
+  const data=await response.json().catch(()=>({error:"Voxora sent an unreadable response."}));
+  if(!response.ok)throw new Error(data.error||"Something went wrong.");
   return data;
 }
-function initials(value){return (value||"V").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"V";}
-function safeDate(value){
+function initials(value){return (value||"V").trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()||"V";}
+function dateLabel(value){
   if(!value)return "";
   const normalized=value.includes(" ")&&!value.includes("T")?value.replace(" ","T")+"Z":value;
-  const d=new Date(normalized);
-  if(Number.isNaN(d.getTime()))return "";
-  const today=new Date();
-  return d.toDateString()===today.toDateString()?d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):d.toLocaleDateString([], {month:"short",day:"numeric"});
+  const date=new Date(normalized);if(Number.isNaN(date.getTime()))return "";
+  const now=new Date();
+  return date.toDateString()===now.toDateString()?date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):date.toLocaleDateString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
 }
-function stopPolling(){if(state.poll){clearInterval(state.poll);state.poll=null;}}
-function renderAuth(mode){
-  stopPolling();
-  state.authMode=mode||"login";
-  $("appShell").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-
-  const registering=state.authMode==="register";
-  $("authTitle").textContent=registering?"Create your account":"Welcome back";
-  $("authSubtitle").textContent=registering
-    ?"Choose a display name, username, email, and password."
-    :"Sign in with your email or Voxora username.";
-  $("registerFields").classList.toggle("hidden",!registering);
-  $("displayName").disabled=!registering;
-  $("displayName").required=registering;
-  $("username").disabled=!registering;
-  $("username").required=registering;
-
-  $("emailLabel").textContent=registering?"Email address":"Email or username";
-  $("email").type=registering?"email":"text";
-  $("email").name=registering?"email":"identifier";
-  $("email").placeholder=registering?"you@example.com":"you@example.com or username";
-  $("email").autocomplete=registering?"email":"username";
-
-  $("password").autocomplete=registering?"new-password":"current-password";
-  $("password").minLength=registering?8:1;
-  $("authSubmit").textContent=registering?"Create account":"Sign in";
-  $("authSwitchText").textContent=registering?"Already have an account?":"New to Voxora?";
-  $("authSwitch").textContent=registering?"Sign in":"Create an account";
-  $("authError").textContent="";
+function updateProfile(){
+  $("profileName").textContent=state.nickname;
+  $("profileAvatar").textContent=initials(state.nickname);
 }
-$("authSwitch").addEventListener("click",()=>renderAuth(state.authMode==="login"?"register":"login"));
-$("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(state.loading)return;
-
-  const registering=state.authMode==="register";
-  const identifier=$("email").value.trim();
-  const payload=registering
-    ?{displayName:$("displayName").value.trim(),username:$("username").value.trim(),email:identifier,password:$("password").value}
-    :{identifier,password:$("password").value};
-
-  state.loading=true;
-  $("authSubmit").disabled=true;
-  $("authSubmit").textContent=registering?"Creating account…":"Signing in…";
-  $("authError").textContent="";
-
-  let authenticated=false;
-  try{
-    const data=await api(registering?"/api/auth/register":"/api/auth/login",{method:"POST",body:payload});
-    state.user=data.user;
-    authenticated=true;
-    await startWorkspace();
-  }catch(err){
-    $("authError").textContent=authenticated
-      ?"Your account is ready, but Voxora couldn't load your communities. Reload this page to continue."
-      :err.message;
-  }finally{
-    state.loading=false;
-    $("authSubmit").disabled=false;
-    $("authSubmit").textContent=registering?"Create account":"Sign in";
+function renderRooms(){
+  const list=$("roomList");list.replaceChildren();
+  state.rooms.forEach(room=>{
+    const button=document.createElement("button");
+    button.className="room"+(state.room&&state.room.slug===room.slug?" active":"");
+    const icon=document.createElement("span");icon.className="room-icon";icon.textContent=room.icon;
+    const copy=document.createElement("span");copy.className="room-copy";
+    const name=document.createElement("b");name.textContent="# "+room.name;
+    const desc=document.createElement("small");desc.textContent=room.description;
+    copy.append(name,desc);button.append(icon,copy);
+    button.addEventListener("click",()=>selectRoom(room.slug));
+    list.append(button);
+  });
+}
+function renderMessages(){
+  const list=$("messageList");const feed=$("feed");
+  const nearBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<120;
+  list.replaceChildren();
+  if(!state.messages.length){
+    const empty=document.createElement("div");empty.className="empty";empty.textContent="It's quiet in here. Be the first to say hi 👋";list.append(empty);
+  }else{
+    state.messages.forEach(message=>{
+      const row=document.createElement("article");row.className="message";
+      const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=initials(message.display_name);
+      const content=document.createElement("div");content.className="message-content";
+      const meta=document.createElement("div");meta.className="meta";
+      const name=document.createElement("b");name.textContent=message.display_name;
+      const time=document.createElement("time");time.textContent=dateLabel(message.created_at);
+      meta.append(name,time);
+      const body=document.createElement("p");body.className="message-text";body.textContent=message.body;
+      content.append(meta,body);row.append(avatar,content);list.append(row);
+    });
   }
-});
-async function checkSession(){
-  try{
-    const data=await api("/api/auth/me");
-    state.user=data.user;
-    await startWorkspace();
-  }catch(err){
-    if(err.status!==401){
-      $("authError").textContent=err.message;
-    }
-  }
-}
-function renderProfile(){
-  $("profileName").textContent=state.user.display_name||state.user.username;
-  $("profileAvatar").textContent=initials(state.user.display_name||state.user.username);
-}
-function renderRail(){
-  const rail=$("communityRail");rail.innerHTML="";
-  state.communities.forEach(c=>{
-    const btn=document.createElement("button");btn.className="community-icon"+(state.community&&state.community.id===c.id?" active":"");
-    btn.title=c.name;btn.setAttribute("aria-label",c.name);btn.textContent=initials(c.name).slice(0,2);
-    btn.addEventListener("click",()=>selectCommunity(c.id));rail.append(btn);
-  });
-}
-function renderChannels(){
-  const list=$("channelList");list.innerHTML="";
-  const query=$("channelSearch").value.trim().toLowerCase();
-  state.channels.filter(c=>c.name.toLowerCase().includes(query)).forEach(c=>{
-    const btn=document.createElement("button");btn.className="channel-button"+(state.channel&&state.channel.id===c.id?" active":"");
-    const hash=document.createElement("span");hash.className="hash";hash.textContent="#";
-    const name=document.createElement("span");name.textContent=c.name;
-    btn.append(hash,name);btn.addEventListener("click",()=>selectChannel(c.id));list.append(btn);
-  });
-  $("createChannelBtn").classList.toggle("hidden",!state.community||!(state.community.role==="owner"||state.community.role==="moderator"));
-}
-function renderMembers(){
-  const list=$("memberList");list.innerHTML="";$("memberCount").textContent=String(state.members.length);
-  if(!state.members.length){const p=document.createElement("p");p.className="empty-messages";p.textContent="No members to show yet.";list.append(p);return;}
-  state.members.forEach(m=>{
-    const row=document.createElement("div");row.className="member-row";
-    const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=initials(m.display_name||m.username);
-    const info=document.createElement("div");info.className="member-info";
-    const name=document.createElement("b");name.textContent=m.display_name||m.username;
-    const handle=document.createElement("small");handle.textContent="@"+m.username;
-    info.append(name,handle);row.append(avatar,info);
-    if(m.role==="owner"||m.role==="moderator"){const role=document.createElement("span");role.className="role-pill";role.textContent=m.role;row.append(role);}
-    list.append(row);
-  });
-}
-function renderMessages(keepPosition){
-  const list=$("messageList");const scroller=$("messageScroll");
-  const wasNearBottom=scroller.scrollHeight-scroller.scrollTop-scroller.clientHeight<110;
-  list.innerHTML="";
-  if(!state.messages.length){const empty=document.createElement("div");empty.className="empty-messages";empty.textContent="No messages here yet. Start the conversation.";list.append(empty);}
-  state.messages.forEach(m=>{
-    const row=document.createElement("article");row.className="message";
-    const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=initials(m.display_name||m.username);
-    const main=document.createElement("div");main.className="message-main";
-    const meta=document.createElement("div");meta.className="message-meta";
-    const name=document.createElement("b");name.textContent=m.display_name||m.username;
-    const time=document.createElement("time");time.textContent=safeDate(m.created_at);
-    meta.append(name,time);
-    const body=document.createElement("p");body.className="message-body";body.textContent=m.body;
-    main.append(meta,body);row.append(avatar,main);list.append(row);
-  });
-  if(!keepPosition||wasNearBottom)scroller.scrollTop=scroller.scrollHeight;
+  if(nearBottom)feed.scrollTop=feed.scrollHeight;
 }
 async function loadMessages(silent){
-  if(!state.community||!state.channel)return;
+  if(!state.room)return;
   try{
-    const data=await api("/api/communities/"+encodeURIComponent(state.community.id)+"/messages?channelId="+encodeURIComponent(state.channel.id));
-    state.messages=data.messages||[];renderMessages(silent);
-  }catch(err){if(!silent)toast(err.message);}
+    const data=await api("/api/chat/messages?room="+encodeURIComponent(state.room.slug));
+    const previous=state.messages.map(item=>item.id).join(",");
+    state.messages=data.messages||[];
+    if(!silent||previous!==state.messages.map(item=>item.id).join(","))renderMessages();
+  }catch(error){if(!silent)toast(error.message);}
 }
-async function loadCommunity(id){
-  stopPolling();
-  const community=state.communities.find(c=>c.id===id);
-  if(!community)return;
-  state.community=community;state.channel=null;state.channels=[];state.members=[];state.messages=[];
-  renderRail();$("communityTitle").textContent=community.name;$("channelTitle").textContent="Loading…";$("channelSubtitle").textContent="Getting your channels ready";
-  $("emptyWorkspace").classList.add("hidden");$("messageScroll").classList.remove("hidden");$("composerWrap").classList.remove("hidden");
-  $("messageList").innerHTML="";
-  try{
-    const results=await Promise.all([
-      api("/api/communities/"+encodeURIComponent(id)+"/channels"),
-      api("/api/communities/"+encodeURIComponent(id)+"/members")
-    ]);
-    state.channels=results[0].channels||[];state.members=results[1].members||[];
-    renderChannels();renderMembers();
-    if(state.channels.length)await selectChannel(state.channels[0].id);
-    else{$("channelTitle").textContent="No channels";$("welcomeTitle").textContent="No channels yet";$("welcomeDescription").textContent="A community owner can add a text channel to start conversations.";$("messageList").innerHTML="";$("composerWrap").classList.add("hidden");}
-  }catch(err){toast(err.message);}
-}
-async function selectCommunity(id){$("sidebar").classList.remove("mobile-open");$("mobileBackdrop").classList.remove("show");await loadCommunity(id);}
-async function selectChannel(id){
-  const channel=state.channels.find(c=>c.id===id);if(!channel)return;
-  state.channel=channel;renderChannels();
-  $("channelHash").textContent="#";$("channelTitle").textContent=channel.name;
-  $("channelSubtitle").textContent=state.community.name+" · Text channel";
-  $("welcomeTitle").textContent="Welcome to #"+channel.name;
-  $("messageInput").placeholder="Message #"+channel.name;
-  $("messageInput").value="";
+async function selectRoom(slug){
+  const room=state.rooms.find(item=>item.slug===slug);if(!room)return;
+  state.room=room;renderRooms();
+  $("roomTitle").textContent="# "+room.name;
+  $("roomDescription").textContent=room.description+" · messages are saved";
+  $("messageInput").placeholder="Message #"+room.name+"…";
+  $("sidebar").classList.remove("open");
+  $("messageList").innerHTML='<div class="empty">Loading the conversation…</div>';
   await loadMessages(false);
-  stopPolling();state.poll=setInterval(()=>loadMessages(true),6000);
+  if(state.poll)clearInterval(state.poll);
+  state.poll=setInterval(()=>loadMessages(true),3000);
 }
-async function refreshCommunities(){
-  const data=await api("/api/communities");state.communities=data.communities||[];
-  renderRail();
-  if(state.communities.length===0){
-    state.community=null;state.channels=[];state.channel=null;state.members=[];
-    $("communityTitle").textContent="Your communities";$("channelTitle").textContent="Your space";$("channelSubtitle").textContent="Create or join a community";
-    $("channelHash").textContent="✦";$("emptyWorkspace").classList.remove("hidden");$("messageScroll").classList.add("hidden");$("composerWrap").classList.add("hidden");
-    $("channelList").innerHTML="";$("memberList").innerHTML="";$("memberCount").textContent="0";
-  }else{
-    const keep=state.community&&state.communities.find(c=>c.id===state.community.id);
-    await loadCommunity(keep?keep.id:state.communities[0].id);
-  }
+function openNameModal(){
+  $("nameInput").value=state.nickname==="Guest"?"":state.nickname;
+  $("nameModal").classList.add("show");
+  setTimeout(()=>$("nameInput").focus(),40);
 }
-async function startWorkspace(){
-  // Load the signed-in user's data first. Keep the auth screen visible until
-  // this succeeds, so a workspace API error is not mistaken for bad credentials.
-  renderProfile();
-  await refreshCommunities();
-  $("authScreen").classList.add("hidden");
-  $("appShell").classList.remove("hidden");
-
-  const params=new URLSearchParams(location.search);
-  const invite=params.get("invite");
-  if(invite){
-    try{
-      const joined=await api("/api/invites/join",{method:"POST",body:{code:invite}});
-      history.replaceState({}, "", location.pathname);
-      await refreshCommunities();
-      toast("You joined "+joined.community.name+".");
-    }catch(err){
-      history.replaceState({}, "", location.pathname);
-      toast(err.message);
-    }
-  }
-}
-function openModal(title,description,label,placeholder,button,action){
-  $("modalTitle").textContent=title;$("modalDescription").textContent=description;
-  $("modalLabel").textContent=label;$("modalInput").placeholder=placeholder||"";
-  $("modalInput").value="";$("modalInput").readOnly=false;$("modalInput").maxLength=64;
-  $("modalSubmit").textContent=button||"Continue";$("modalSubmit").disabled=false;
-  state.modalAction=action;$("modalBackdrop").classList.add("show");
-  setTimeout(()=>$("modalInput").focus(),40);
-}
-function closeModal(){$("modalBackdrop").classList.remove("show");state.modalAction=null;}
-$("modalCancel").addEventListener("click",closeModal);
-$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
-$("modalForm").addEventListener("submit",async e=>{
-  e.preventDefault();if(!state.modalAction)return;
-  const value=$("modalInput").value.trim();if(!value)return;
-  $("modalSubmit").disabled=true;
-  try{await state.modalAction(value);closeModal();}
-  catch(err){toast(err.message);$("modalSubmit").disabled=false;}
+$("editName").addEventListener("click",openNameModal);
+$("cancelName").addEventListener("click",()=>$("nameModal").classList.remove("show"));
+$("nameModal").addEventListener("click",event=>{if(event.target===$("nameModal"))$("nameModal").classList.remove("show");});
+$("nameForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const value=$("nameInput").value.trim();
+  if(value.length<2){toast("Use at least 2 characters for your nickname.");return;}
+  state.nickname=value.slice(0,24);
+  try{localStorage.setItem("voxora-nickname",state.nickname);}catch{}
+  updateProfile();$("nameModal").classList.remove("show");toast("Nickname updated.");
 });
-function createCommunityDialog(){
-  openModal("Create a community","Give your space a name. A #general channel will be ready for your first conversation.","Community name","e.g. The Gaming Corner","Create community",async name=>{
-    const data=await api("/api/communities",{method:"POST",body:{name}});
-    await refreshCommunities();await selectCommunity(data.community.id);toast("Your community is ready.");
-  });
-}
-function joinDialog(){
-  openModal("Join a community","Paste the 12-character invite code shared by a community member.","Invite code","e.g. 0123456789abcdef0123456789abcdef","Join community",async code=>{
-    const data=await api("/api/invites/join",{method:"POST",body:{code:code.toLowerCase()}});
-    await refreshCommunities();await selectCommunity(data.community.id);toast("You joined "+data.community.name+".");
-  });
-}
-function createChannelDialog(){
-  if(!state.community)return;
-  openModal("Create a channel","Give this channel a short name. Spaces will become hyphens.","Channel name","e.g. clips-and-highlights","Create channel",async name=>{
-    const data=await api("/api/communities/"+encodeURIComponent(state.community.id)+"/channels",{method:"POST",body:{name}});
-    state.channels.push(data.channel);renderChannels();await selectChannel(data.channel.id);toast("Channel created.");
-  });
-}
-async function invitePeople(){
-  if(!state.community){toast("Choose a community first.");return;}
-  let code=state.community.invite_code;
-  if(!code){toast("Ask the community owner for an invite link.");return;}
-  const link=location.origin+location.pathname+"?invite="+code;
-  try{await navigator.clipboard.writeText(link);toast("Invite link copied. Share it with your friends.");}
-  catch{openModal("Your invite link","Copy this link and share it with people you want to invite.","Invite link",link,"Done",async()=>{});$("modalInput").value=link;$("modalInput").readOnly=true;}
-}
-$("createCommunityRail").addEventListener("click",createCommunityDialog);
-$("createCommunityBtn").addEventListener("click",createCommunityDialog);
-$("emptyCreateBtn").addEventListener("click",createCommunityDialog);
-$("joinCommunityBtn").addEventListener("click",joinDialog);
-$("emptyJoinBtn").addEventListener("click",joinDialog);
-$("createChannelBtn").addEventListener("click",createChannelDialog);
-$("inviteBtn").addEventListener("click",invitePeople);
-$("communityMenu").addEventListener("click",()=>state.community?invitePeople():createCommunityDialog());
-$("channelSearch").addEventListener("input",renderChannels);
-$("mobileMenuBtn").addEventListener("click",()=>{$("sidebar").classList.add("mobile-open");$("mobileBackdrop").classList.add("show");});
-$("mobileBackdrop").addEventListener("click",()=>{$("sidebar").classList.remove("mobile-open");$("mobileBackdrop").classList.remove("show");});
-$("messageForm").addEventListener("submit",async e=>{
-  e.preventDefault();const value=$("messageInput").value.trim();
-  if(!value||!state.community||!state.channel)return;
-  $("sendBtn").disabled=true;
+$("messageForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(state.loading||!state.room)return;
+  const message=$("messageInput").value.trim();if(!message)return;
+  if(state.nickname==="Guest"){openNameModal();toast("Choose a nickname before sending your first message.");return;}
+  state.loading=true;$("sendButton").disabled=true;
   try{
-    await api("/api/communities/"+encodeURIComponent(state.community.id)+"/messages",{method:"POST",body:{channelId:state.channel.id,body:value}});
-    $("messageInput").value="";$("messageInput").style.height="40px";await loadMessages(false);
-  }catch(err){toast(err.message);}
-  finally{$("sendBtn").disabled=false;$("messageInput").focus();}
+    const data=await api("/api/chat/messages",{method:"POST",body:{room:state.room.slug,displayName:state.nickname,message}});
+    state.messages.push(data.message);
+    $("messageInput").value="";$("messageInput").style.height="42px";$("charCount").textContent="0 / 1000";
+    renderMessages();$("feed").scrollTop=$("feed").scrollHeight;
+  }catch(error){toast(error.message);}
+  finally{state.loading=false;$("sendButton").disabled=false;$("messageInput").focus();}
 });
-$("messageInput").addEventListener("input",e=>{e.target.style.height="40px";e.target.style.height=Math.min(e.target.scrollHeight,120)+"px";});
-$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("messageForm").requestSubmit();}});
-$("logoutBtn").addEventListener("click",async()=>{
-  try{await api("/api/auth/logout",{method:"POST"});}catch{}
-  state.user=null;state.community=null;state.communities=[];stopPolling();renderAuth("login");$("email").value="";$("password").value="";toast("You have signed out.");
+$("messageInput").addEventListener("input",event=>{
+  event.target.style.height="42px";
+  event.target.style.height=Math.min(event.target.scrollHeight,130)+"px";
+  $("charCount").textContent=event.target.value.length+" / 1000";
 });
-renderAuth("login");
-checkSession();
+$("messageInput").addEventListener("keydown",event=>{
+  if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();$("messageForm").requestSubmit();}
+});
+$("mobileToggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+async function start(){
+  try{
+    const stored=localStorage.getItem("voxora-nickname");
+    if(stored&&stored.trim().length>=2)state.nickname=stored.trim().slice(0,24);
+  }catch{}
+  updateProfile();
+  try{
+    const data=await api("/api/chat/rooms");
+    state.rooms=data.rooms||[];
+    if(!state.rooms.length)throw new Error("No chat rooms are available yet.");
+    renderRooms();
+    await selectRoom(state.rooms[0].slug);
+  }catch(error){
+    $("messageList").textContent=error.message;
+    toast(error.message);
+  }
+}
+start();
 })();
 </script>
 </body>
