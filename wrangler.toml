@@ -1,9 +1,9 @@
-name = "voxora"
+name = "zorly"
 main = "src/index.js"
 compatibility_date = "2026-11-03"
 
 [[d1_databases]]
-binding = "VOXORA_DB"
+binding = "ZORLY_DB"
 database_name = "voxora-db"
 database_id = "bef3a60a-c230-402b-8bc7-e8c626f4dc4a"
 migrations_dir = "migrations"
