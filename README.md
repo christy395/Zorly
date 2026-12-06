@@ -109,3 +109,12 @@ Keep API keys and other secrets in Cloudflare Worker secrets. Never commit them 
 ## License
 
 MIT
+
+
+## Channel categories and voice
+
+Communities can group text and voice channels under named categories. Existing channels are assigned to a default `General` category during schema setup. Owners, admins, and moderators can create categories and channels.
+
+Voice channels provide audio-only, browser-based peer-to-peer calling. Members explicitly join a voice room, grant microphone permission, and can mute or disconnect. Signaling and active-room presence are stored temporarily in D1; voice audio itself is sent peer-to-peer and is not stored by Zorly.
+
+**Network limitation:** the current implementation uses a public STUN server and does not include a TURN relay. Some NATs, firewalls, school/work networks, or mobile carriers may prevent direct peer connections. A TURN service is a follow-up requirement for more reliable connectivity at scale. Voice is currently mesh peer-to-peer, so it is best suited to small groups rather than large rooms.
