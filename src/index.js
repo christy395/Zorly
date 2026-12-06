@@ -17,6 +17,7 @@ const SCHEMA = [
 "CREATE INDEX IF NOT EXISTS idx_messages_channel_created_id ON messages(channel_id,created_at,id)",
 "CREATE TABLE IF NOT EXISTS message_reactions (id TEXT PRIMARY KEY, message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, emoji TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(message_id,user_id,emoji))",
 "CREATE INDEX IF NOT EXISTS idx_message_reactions_message ON message_reactions(message_id)",
+"CREATE TABLE IF NOT EXISTS channel_categories (id TEXT PRIMARY KEY, community_id TEXT NOT NULL REFERENCES communities(id) ON DELETE CASCADE, name TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0, UNIQUE(community_id,name))",
 "CREATE INDEX IF NOT EXISTS idx_members_user ON community_members(user_id)",
 "CREATE INDEX IF NOT EXISTS idx_channels_community_position ON channels(community_id,position,name)",
 "CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at)",
