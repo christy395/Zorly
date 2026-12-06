@@ -132,3 +132,14 @@ Zorly includes free profile options for every account:
 - A short About Me bio
 
 Profile preferences are stored on the user's account in D1. The Worker also applies the profile-field schema updates automatically for existing databases; `migrations/0003_profile_customization.sql` is provided for explicit migration workflows.
+
+
+## Discord-style conversation tools
+
+The latest update adds interactive message reactions, message editing and deletion, and a search field for filtering the messages currently loaded in the open text channel. Message authors can edit or delete their own messages; community owners, admins, and moderators can remove messages when moderation is needed. Reactions are stored per user and message in D1.
+
+The new database table is created automatically by the Worker schema setup. The explicit migration is available at `migrations/0004_message_reactions.sql`.
+
+## Why use Zorly?
+
+Zorly is designed as a straightforward, browser-based place for gaming groups, friend circles, and interest communities to organise conversations. It aims to keep the everyday community toolkit accessible without subscriptions or paid profile upgrades. Zorly is still growing, so the README and docs distinguish released features from future plans.
