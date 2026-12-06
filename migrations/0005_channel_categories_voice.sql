@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS channel_categories (
   UNIQUE(community_id, name)
 );
 
-ALTER TABLE channels ADD COLUMN category_id TEXT REFERENCES channel_categories(id);
+-- The Worker adds category_id with a duplicate-safe schema check for existing databases.
 
 CREATE TABLE IF NOT EXISTS voice_presence (
   channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
