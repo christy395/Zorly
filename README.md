@@ -1,18 +1,18 @@
-# Voxora
+# Zorly
 
 **Connect. Chat. Play.**
 
-Voxora is a community chat platform designed to bring people together. Create a space for your friends, gaming group, creative team, or any community that wants a place to talk and grow.
+Zorly is a community chat platform designed to bring people together. Create a space for your friends, gaming group, creative team, or any community that wants a place to talk and grow.
 
 The goal is simple: make it easy to find your people, organise conversations, and feel at home in the communities you care about.
 
 ---
 
-## Welcome to Voxora
+## Welcome to Zorly
 
 Communities are built through everyday conversations: meeting someone new, sharing an idea, celebrating a win, asking a question, or simply checking in.
 
-Voxora brings those conversations into organised community spaces. Each community has its own channels, members, and invite link, giving people a shared place to connect.
+Zorly brings those conversations into organised community spaces. Each community has its own channels, members, and invite link, giving people a shared place to connect.
 
 ## Available in the Current Release
 
@@ -42,13 +42,13 @@ See the people who belong to the community, including their usernames and commun
 
 ### Responsive Interface
 
-Use Voxora on desktop, tablet, or mobile. The layout adapts to smaller screens so your communities and conversations remain easy to reach.
+Use Zorly on desktop, tablet, or mobile. The layout adapts to smaller screens so your communities and conversations remain easy to reach.
 
 ---
 
 ## How to Get Started
 
-1. Open Voxora and create an account, or sign in.
+1. Open Zorly and create an account, or sign in.
 2. Create a community for your group, or choose **Join** and enter an invite code.
 3. Open a text channel such as `#general`.
 4. Send a message to start the conversation.
@@ -58,7 +58,7 @@ Keep your account password private. Only share invite links with people you want
 
 ## Project Roadmap
 
-Voxora is being developed in stages. This checklist reflects what is currently implemented and what is still planned.
+Zorly is being developed in stages. This checklist reflects what is currently implemented and what is still planned.
 
 ### Core experience
 - [x] Initial project setup
@@ -86,11 +86,11 @@ Voxora is being developed in stages. This checklist reflects what is currently i
 - [ ] Notifications and message search
 - [ ] More accessibility, reliability, and performance improvements
 
-The roadmap may change as Voxora grows. A feature is marked complete only when it is implemented and working.
+The roadmap may change as Zorly grows. A feature is marked complete only when it is implemented and working.
 
 ## Current Project Status
 
-Voxora now has a working foundation for account-based communities, channels, member lists, and saved text conversations. Registration now checks for existing usernames and emails separately, and unexpected database failures no longer appear as duplicate-account errors.
+Zorly now has a working foundation for account-based communities, channels, member lists, and saved text conversations. Registration now checks for existing usernames and emails separately, and unexpected database failures no longer appear as duplicate-account errors.
 
 Messages are saved and the latest channel history is loaded when you open a channel. New messages refresh automatically while the channel is open, but updates are not instant yet. Email verification, account recovery, voice and video communication, file sharing, direct messages, and advanced moderation are still planned.
 
@@ -98,7 +98,7 @@ The experience will continue to improve as these features are completed and test
 
 ## Our Community Principles
 
-We want Voxora communities to be:
+We want Zorly communities to be:
 
 - **Welcoming:** Give people a chance to feel included.
 - **Respectful:** Treat other members with care.
@@ -108,13 +108,13 @@ We want Voxora communities to be:
 
 ## Getting Involved
 
-Feedback and thoughtful suggestions help shape Voxora. When reporting a problem, include what you were trying to do, what happened, and what you expected to happen.
+Feedback and thoughtful suggestions help shape Zorly. When reporting a problem, include what you were trying to do, what happened, and what you expected to happen.
 
 ## Stay Connected
 
-Voxora is growing one step at a time. This README will be updated whenever meaningful features are added, changed, or completed.
+Zorly is growing one step at a time. This README will be updated whenever meaningful features are added, changed, or completed.
 
-**Voxora — Connect. Chat. Play.**
+**Zorly — Connect. Chat. Play.**
 
 ---
 
