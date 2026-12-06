@@ -1,145 +1,111 @@
 # Zorly
 
-**Connect. Chat. Play.**
+**Your community, without the paywall.**
 
-Zorly is a community chat platform designed to bring people together. Create a space for your friends, gaming group, creative team, or any community that wants a place to talk and grow.
-
-The goal is simple: make it easy to find your people, organise conversations, and feel at home in the communities you care about.
-
----
-
-## Welcome to Zorly
-
-Communities are built through everyday conversations: meeting someone new, sharing an idea, celebrating a win, asking a question, or simply checking in.
-
-Zorly brings those conversations into organised community spaces. Each community has its own channels, members, and invite link, giving people a shared place to connect.
-
-## Available in the Current Release
-
-### Accounts
-
-Create an account with a display name, username, email address, and password. Sign in again whenever you return. Your session is protected by a secure, server-managed sign-in cookie.
-
-### Communities
-
-Create a community for your group. Every new community starts with a `#general` channel, and its owner can invite other people with a shareable invite link.
-
-### Invite Links
-
-Join a community using an invite link or its 32-character invite code. Once you join, the community appears in your community list.
-
-### Text Channels
-
-Keep discussions organised with separate text channels. Community owners and moderators can create channels, and members can switch between the channels they have access to.
-
-### Persistent Messages
-
-Send messages in a channel and come back to the conversation later. Messages are stored with their author and timestamp, and the channel history is loaded when you open it.
-
-### Community Members
-
-See the people who belong to the community, including their usernames and community roles.
-
-### Responsive Interface
-
-Use Zorly on desktop, tablet, or mobile. The layout adapts to smaller screens so your communities and conversations remain easy to reach.
-
----
-
-## How to Get Started
-
-1. Open Zorly and create an account, or sign in.
-2. Create a community for your group, or choose **Join** and enter an invite code.
-3. Open a text channel such as `#general`.
-4. Send a message to start the conversation.
-5. As the community owner, use **Invite people** to share your community link.
-
-Keep your account password private. Only share invite links with people you want to join your community.
-
-## Project Roadmap
-
-Zorly is being developed in stages. This checklist reflects what is currently implemented and what is still planned.
-
-### Core experience
-- [x] Initial project setup
-- [x] Responsive community chat interface
-- [x] Account registration and sign-in with clearer duplicate username/email errors
-- [x] Server-managed sign-in sessions
-- [x] Community creation
-- [x] Community invite links and joining by invite code
-- [x] Default channel creation
-- [x] Text channel creation and navigation
-- [x] Community member list
-- [x] Persistent messages and channel history
-- [x] Automatic message refresh while a channel is open
-
-### Coming next
-- [ ] Email verification and account recovery
-- [ ] Real-time messaging without periodic refresh
-- [ ] Friend requests and direct messages
-- [ ] Expanded roles and permission controls
-- [ ] Member moderation tools
-- [ ] Profile editing and avatar customisation
-- [ ] File and image sharing
-- [ ] Voice channels and voice communication
-- [ ] Video communication
-- [ ] Notifications and message search
-- [ ] More accessibility, reliability, and performance improvements
-
-The roadmap may change as Zorly grows. A feature is marked complete only when it is implemented and working.
-
-## Current Project Status
-
-Zorly now has a working foundation for account-based communities, channels, member lists, and saved text conversations. Registration now checks for existing usernames and emails separately, and unexpected database failures no longer appear as duplicate-account errors.
-
-Messages are saved and the latest channel history is loaded when you open a channel. New messages refresh automatically while the channel is open, but updates are not instant yet. Email verification, account recovery, voice and video communication, file sharing, direct messages, and advanced moderation are still planned.
-
-The experience will continue to improve as these features are completed and tested.
-
-## Our Community Principles
-
-We want Zorly communities to be:
-
-- **Welcoming:** Give people a chance to feel included.
-- **Respectful:** Treat other members with care.
-- **Safe:** Set clear expectations and community rules.
-- **Creative:** Make room for ideas, interests, and collaboration.
-- **Connected:** Build positive relationships through conversation.
-
-## Getting Involved
-
-Feedback and thoughtful suggestions help shape Zorly. When reporting a problem, include what you were trying to do, what happened, and what you expected to happen.
-
-## Stay Connected
-
-Zorly is growing one step at a time. This README will be updated whenever meaningful features are added, changed, or completed.
-
-**Zorly — Connect. Chat. Play.**
-
----
-
-## License
-
-This project is licensed under the MIT License.
-
-
-## Free profile customisation
-
-Zorly includes free profile options for every account:
-- Avatar decoration styles (glow, orbit, crown ring, comet, pixel outline, and sparkle)
-- Profile accent colours
-- Banner colour themes
-- A short About Me bio
-
-Profile preferences are stored on the user's account in D1. The Worker also applies the profile-field schema updates automatically for existing databases; `migrations/0003_profile_customization.sql` is provided for explicit migration workflows.
-
-
-## Discord-style conversation tools
-
-The latest update adds interactive message reactions, message editing and deletion, and a search field for filtering the messages currently loaded in the open text channel. Message authors can edit or delete their own messages; community owners, admins, and moderators can remove messages when moderation is needed. Reactions are stored per user and message in D1.
-
-The new database table is created automatically by the Worker schema setup. The explicit migration is available at `migrations/0004_message_reactions.sql`.
+Zorly is a free, browser-based community chat app for gaming squads, friend circles, study groups, and creators. It gives groups a shared place to talk, organise channels, meet members, and keep conversations together — without a subscription or paid profile-cosmetic tier.
 
 ## Why use Zorly?
 
-Zorly is designed as a straightforward, browser-based place for gaming groups, friend circles, and interest communities to organise conversations. It aims to keep the everyday community toolkit accessible without subscriptions or paid profile upgrades. Zorly is still growing, so the README and docs distinguish released features from future plans.
+- **Easy to join:** use a web browser; no desktop installation is required.
+- **Made for groups:** create a community and organise discussions into text channels.
+- **Stay connected:** send friend requests and start private direct messages.
+- **Make it yours:** customise your profile with free avatar decorations, accent colours, banner colours, and an About Me bio.
+- **Better conversations:** react to messages, edit your own messages, delete messages, and filter the currently loaded channel history.
+- **No paid cosmetic tier:** profile decorations and colours are available without a subscription.
+
+Zorly is an independent project and is still being developed. It is not a one-to-one replacement for every Discord feature. The project focuses on making the everyday community experience simple and accessible.
+
+## Current features
+
+### Accounts and profiles
+- Account registration, sign-in, and server-managed sessions
+- Free avatar decorations, profile accent colours, banner colours, and About Me bio
+- Profile cards from message and member avatars
+
+### Communities and channels
+- Create communities and join using invite links or invite codes
+- Default `#general` text channel
+- Create and navigate text channels
+- View community members and roles
+- Share an invite link
+
+### Conversations
+- Persistent channel messages and message history
+- Automatic refresh while a channel or DM is open
+- Friend requests and one-to-one direct messages
+- Six message reactions: 👍 ❤️ 😂 🎉 👀 🔥
+- Edit your own community messages
+- Delete your own messages; owners, admins, and moderators can remove messages for moderation
+- Filter the messages currently loaded in an open channel by text or sender
+
+### Responsive design
+- Desktop, tablet, and mobile layouts
+- Mobile navigation drawer
+- Keyboard-friendly message composer (Enter to send, Shift+Enter for a new line)
+
+## Get started
+
+1. Open [Zorly](https://zorly.dpdns.org).
+2. Create an account or sign in.
+3. Create a community, or join one with an invite link.
+4. Open a text channel and start a conversation.
+5. Invite friends and customise your profile.
+
+## Message tools
+
+The current message tools are available in community text channels. Reaction counts are saved in D1 and indicate whether the signed-in user has reacted. The channel search field filters the messages already loaded for that channel; it is not a global search across every community or every historical message.
+
+Message editing is limited to the message author. Deletion is available to the author and to community owners, admins, and moderators.
+
+## Database
+
+The Cloudflare Worker uses the `ZORLY_DB` D1 binding. Schema setup creates required tables automatically. SQL migrations are stored in `migrations/`; the message-reactions migration is `0004_message_reactions.sql`.
+
+## Roadmap
+
+The project is developed in stages. Planned improvements include:
+- Email verification and password recovery
+- Instant real-time messaging instead of periodic refresh
+- File and image sharing
+- More complete role and channel permission controls
+- Voice communication
+- Notifications and broader message search
+- Further accessibility, reliability, and performance work
+
+Features are marked as available only when implemented. The roadmap may change as Zorly grows.
+
+## Project structure
+
+- `src/index.js` — Cloudflare Worker, API, and served application
+- `migrations/` — D1 SQL migrations
+- `public/index.html` — static frontend source copy
+- `wrangler.toml` — Worker and D1 configuration
+
+## Development
+
+Install dependencies and use the package scripts:
+
+```bash
+npm install
+npm run dev
+npm run deploy
+```
+
+Apply remote D1 migrations with:
+
+```bash
+npm run db:migrate:remote
+```
+
+Keep API keys and other secrets in Cloudflare Worker secrets. Never commit them to GitHub.
+
+## Community principles
+
+- **Welcoming:** make room for new people.
+- **Respectful:** treat members with care.
+- **Safe:** use clear community rules and sensible permissions.
+- **Creative:** give groups space to share ideas and interests.
+
+## License
+
+MIT
