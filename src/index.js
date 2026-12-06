@@ -3,7 +3,7 @@ const PAGE = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8
 const HEADERS = {"content-type":"application/json; charset=utf-8","cache-control":"no-store"};
 const COOKIE = "voxora_session";
 const DAYS = 30;
-const ITERATIONS = 210000;
+const ITERATIONS = 100000;
 const encoder = new TextEncoder();
 const schemaPromises = new WeakMap();
 const SCHEMA = [
