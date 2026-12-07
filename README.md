@@ -70,7 +70,7 @@ Voice uses direct peer-to-peer connections and is currently best suited to small
 
 ## Documentation
 
-Read the [Zorly Help Center](https://zorly-docs.pages.dev) for account setup, communities, channels, voice rooms, privacy, phone and desktop usage, and troubleshooting.
+Read the [Zorly documentation repository](https://github.com/christy395/Zorly-docs) for account setup, communities, channels, voice rooms, privacy, phone and desktop usage, and troubleshooting.
 
 ## Community principles
 
