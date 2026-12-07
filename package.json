@@ -10,12 +10,21 @@
     "db:migrate:local": "wrangler d1 migrations apply ZORLY_DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply ZORLY_DB --remote",
     "desktop": "electron .",
-    "desktop:dist": "electron-builder --win nsis"
+    "desktop:dist": "electron-builder --win nsis",
+    "mobile:sync": "cap sync",
+    "mobile:android": "cap open android",
+    "mobile:ios": "cap open ios"
   },
   "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
     "electron": "^35.0.0",
     "electron-builder": "^26.0.12",
     "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
   },
   "build": {
     "appId": "app.zorly.desktop",
