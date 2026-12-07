@@ -2,102 +2,75 @@
 
 **Your community, without the paywall.**
 
-Zorly is a free, browser-based community chat app for gaming squads, friend circles, study groups, and creators. It gives groups a shared place to talk, organise channels, meet members, and keep conversations together — without a subscription or paid profile-cosmetic tier.
+Zorly is a free, browser-based community chat platform for gaming squads, friend circles, study groups, and creators. It gives groups one place to talk, organise channels, connect with members, and make a space of their own.
 
 ## Why use Zorly?
 
-- **Easy to join:** use a web browser; no desktop installation is required.
-- **Made for groups:** create a community and organise discussions into text channels.
-- **Stay connected:** send friend requests and start private direct messages.
-- **Make it yours:** customise your profile with free avatar decorations, accent colours, banner colours, and an About Me bio.
-- **Better conversations:** react to messages, edit your own messages, delete messages, and filter the currently loaded channel history.
+- **Works across devices:** use Zorly in a modern browser on a phone, tablet, laptop, or desktop.
+- **Organised communities:** group text and voice channels into categories.
+- **Stay connected:** send messages, react, edit your own messages, and connect with friends.
+- **Audio rooms:** join audio-only voice channels, mute your microphone, and disconnect when finished.
+- **Make it yours:** use free avatar decorations, profile colours, banner colours, and an About Me bio.
 - **No paid cosmetic tier:** profile decorations and colours are available without a subscription.
 
-Zorly is an independent project and is still being developed. It is not a one-to-one replacement for every Discord feature. The project focuses on making the everyday community experience simple and accessible.
+Zorly is an independent project that is still growing. It focuses on everyday community features and does not claim to replace every feature offered by other chat platforms.
 
-## Current features
+## Features
 
 ### Accounts and profiles
-- Account registration, sign-in, and server-managed sessions
+- Account registration and sign-in
 - Free avatar decorations, profile accent colours, banner colours, and About Me bio
 - Profile cards from message and member avatars
 
 ### Communities and channels
 - Create communities and join using invite links or invite codes
-- Default `#general` text channel
-- Create and navigate text channels
-- View community members and roles
-- Share an invite link
+- Text and voice channels
+- Channel categories
+- Community member list and roles
+- Share community invites
 
 ### Conversations
-- Persistent channel messages and message history
-- Automatic refresh while a channel or DM is open
+- Community text messages and message history
 - Friend requests and one-to-one direct messages
-- Six message reactions: 👍 ❤️ 😂 🎉 👀 🔥
-- Edit your own community messages
-- Delete your own messages; owners, admins, and moderators can remove messages for moderation
-- Filter the messages currently loaded in an open channel by text or sender
+- Message reactions
+- Edit your own messages
+- Delete your own messages
+- Moderation deletion by community owners, admins, and moderators
+- Filter the messages currently loaded in an open channel
 
-### Responsive design
-- Desktop, tablet, and mobile layouts
-- Mobile navigation drawer
-- Keyboard-friendly message composer (Enter to send, Shift+Enter for a new line)
+### Audio-only voice rooms
+- Join and leave a voice room
+- View connected participants
+- Mute and unmute your microphone
+- Browser microphone permission prompt
+
+Voice uses direct peer-to-peer connections and is currently best suited to small groups. Some networks may prevent direct connections, so voice may not connect in every environment. Voice audio is not stored by Zorly.
+
+### Responsive experience
+- Compact mobile navigation
+- Mobile-friendly message composer and controls
+- Member panels that adapt to smaller screens
+- Wider multi-panel layout on desktop
+- Responsive documentation for phones and computers
 
 ## Get started
 
 1. Open [Zorly](https://zorly.dpdns.org).
 2. Create an account or sign in.
-3. Create a community, or join one with an invite link.
+3. Create a community, or join one with an invite.
 4. Open a text channel and start a conversation.
 5. Invite friends and customise your profile.
 
-## Message tools
+## Current limitations
 
-The current message tools are available in community text channels. Reaction counts are saved in D1 and indicate whether the signed-in user has reacted. The channel search field filters the messages already loaded for that channel; it is not a global search across every community or every historical message.
+- Message search filters messages already loaded in the selected channel; it is not a global search.
+- Voice rooms are audio-only and are designed for small groups at this stage.
+- Voice connectivity depends on the participants' networks and browser support.
+- Some advanced moderation, permission, notification, and media-sharing features are still being developed.
 
-Message editing is limited to the message author. Deletion is available to the author and to community owners, admins, and moderators.
+## Documentation
 
-## Database
-
-The Cloudflare Worker uses the `ZORLY_DB` D1 binding. Schema setup creates required tables automatically. SQL migrations are stored in `migrations/`; the message-reactions migration is `0004_message_reactions.sql`.
-
-## Roadmap
-
-The project is developed in stages. Planned improvements include:
-- Email verification and password recovery
-- Instant real-time messaging instead of periodic refresh
-- File and image sharing
-- More complete role and channel permission controls
-- Voice communication
-- Notifications and broader message search
-- Further accessibility, reliability, and performance work
-
-Features are marked as available only when implemented. The roadmap may change as Zorly grows.
-
-## Project structure
-
-- `src/index.js` — Cloudflare Worker, API, and served application
-- `migrations/` — D1 SQL migrations
-- `public/index.html` — static frontend source copy
-- `wrangler.toml` — Worker and D1 configuration
-
-## Development
-
-Install dependencies and use the package scripts:
-
-```bash
-npm install
-npm run dev
-npm run deploy
-```
-
-Apply remote D1 migrations with:
-
-```bash
-npm run db:migrate:remote
-```
-
-Keep API keys and other secrets in Cloudflare Worker secrets. Never commit them to GitHub.
+Read the [Zorly Help Center](https://zorly-docs.pages.dev) for account setup, communities, channels, voice rooms, privacy, phone and desktop usage, and troubleshooting.
 
 ## Community principles
 
@@ -109,12 +82,3 @@ Keep API keys and other secrets in Cloudflare Worker secrets. Never commit them 
 ## License
 
 MIT
-
-
-## Channel categories and voice
-
-Communities can group text and voice channels under named categories. Existing channels are assigned to a default `General` category during schema setup. Owners, admins, and moderators can create categories and channels.
-
-Voice channels provide audio-only, browser-based peer-to-peer calling. Members explicitly join a voice room, grant microphone permission, and can mute or disconnect. Signaling and active-room presence are stored temporarily in D1; voice audio itself is sent peer-to-peer and is not stored by Zorly.
-
-**Network limitation:** the current implementation uses a public STUN server and does not include a TURN relay. Some NATs, firewalls, school/work networks, or mobile carriers may prevent direct peer connections. A TURN service is a follow-up requirement for more reliable connectivity at scale. Voice is currently mesh peer-to-peer, so it is best suited to small groups rather than large rooms.
