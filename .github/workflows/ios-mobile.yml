@@ -3,6 +3,8 @@ name: Build Zorly for iOS
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "mobile-v*"
 
