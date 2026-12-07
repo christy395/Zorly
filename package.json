@@ -1,15 +1,45 @@
 {
   "name": "zorly",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "main": "desktop/main.cjs",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply ZORLY_DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply ZORLY_DB --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply ZORLY_DB --remote",
+    "desktop": "electron .",
+    "desktop:dist": "electron-builder --win nsis"
   },
   "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
     "wrangler": "^4.0.0"
+  },
+  "build": {
+    "appId": "app.zorly.desktop",
+    "productName": "Zorly",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Zorly-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zorly"
+    }
   }
 }
