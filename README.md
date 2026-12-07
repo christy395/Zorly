@@ -61,6 +61,17 @@ Voice uses direct peer-to-peer connections and is currently best suited to small
 4. Open a text channel and start a conversation.
 5. Invite friends and customise your profile.
 
+## Mobile app builds
+
+Zorly includes a Capacitor-based Android and iOS app shell that connects to the live Zorly service.
+
+- Android workflow: builds a debug APK for device testing and an unsigned release AAB preview.
+- iOS workflow: builds an iOS Simulator app preview.
+- Run either workflow from the GitHub Actions tab using **Build Zorly for Android** or **Build Zorly for iOS**.
+- Download the generated artifact from the completed workflow run.
+
+These are preview builds, not store-published releases. The Android AAB needs release signing before Google Play submission. The iOS Simulator build is not an installable App Store IPA; iOS distribution requires Apple signing credentials and a signed archive. The mobile app currently requires an internet connection and loads the live Zorly service.
+
 ## Current limitations
 
 - Message search filters messages already loaded in the selected channel; it is not a global search.
