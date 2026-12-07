@@ -36,7 +36,7 @@ Zorly is an independent project that is still growing. It focuses on everyday co
 - Edit your own messages
 - Delete your own messages
 - Moderation deletion by community owners, admins, and moderators
-- Filter the messages currently loaded in an open channel
+- Filter the messages currently loaded in an open channel\n- Copy message text\n- Save unsent drafts separately per channel and direct message in the current browser tab session\n- Show a live message character counter and disable sending when the composer is empty\n- Keyboard shortcut to focus message search (Ctrl/Command + K)\n- Display offline and reconnect status, and pause background refresh while the tab is hidden
 
 ### Audio-only voice rooms
 - Join and leave a voice room
